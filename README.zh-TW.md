@@ -162,7 +162,7 @@ skills/
 
 ## 參考資料
 
-- [pstack 漫畫教室](https://notes-hub.peteraim.com/pstack):用六話漫畫介紹 pstack 的入口、playbook、skill、principle,以及為什麼這樣設計。想先有整體印象再開始上課,可以先讀這個。
+- [pstack 漫畫教室](https://notes-hub.peteraim.com/pstack/):用七話漫畫介紹 pstack 的入口、playbook、skill、principle、為什麼這樣設計,以及不同開發情境該用哪些 skill。想先有整體印象再開始上課,可以先讀這個。
 - [pstack 原始碼與官方 guide](https://github.com/cursor/plugins/tree/main/pstack):每一課要讀的 guide 頁面與 skill 檔都在這裡,安裝後本機也有一份。
 
 ## 致謝

@@ -162,7 +162,7 @@ To change lesson content, edit `lessons.md`. To change how it teaches, such as t
 
 ## References
 
-- [pstack comic classroom](https://notes-hub.peteraim.com/pstack) (Traditional Chinese): a six-chapter comic that introduces pstack's entry point, playbooks, skills, and principles, and why it's designed this way. Read it first if you want the big picture before the lessons.
+- [pstack comic classroom](https://notes-hub.peteraim.com/pstack/) (Traditional Chinese): a seven-chapter comic that introduces pstack's entry point, playbooks, skills, and principles, why it's designed this way, and which skills fit which development situations. Read it first if you want the big picture before the lessons.
 - [pstack source and official guide](https://github.com/cursor/plugins/tree/main/pstack): every guide page and skill file a lesson asks you to read is here. After you install pstack, you also have a local copy.
 
 ## Credits
