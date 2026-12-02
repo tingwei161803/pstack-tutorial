@@ -1,170 +1,178 @@
 # pstack-tutorial
 
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) 的繁體中文引導式教學,做成一個 Claude Code 的 skill。
+English | [繁體中文](README.zh-TW.md)
 
-拿你自己的專案當練習題,一次帶一課:講觀念、給一段可以直接貼上的 prompt、你自己送出任務、回來之後它去看 git 與專案的實際狀態幫你驗收,並把進度記在專案裡。
+A guided, hands-on tutorial for [pstack](https://github.com/cursor/plugins/tree/main/pstack), packaged as a Claude Code skill. It comes in English and Traditional Chinese. The content is the same, so install one.
 
-## 目錄
+It uses your own project as the exercise and teaches one lesson at a time. It explains the ideas, hands you a prompt to paste, and lets you send the task yourself. When you come back, it checks the real state of git and your project, and records your progress in the project.
 
-- [你會學到什麼](#你會學到什麼)
-- [需要先有的東西](#需要先有的東西)
-- [安裝](#安裝)
-- [使用](#使用)
-- [教學流程](#教學流程)
-- [設計上的幾個決定](#設計上的幾個決定)
-- [檔案](#檔案)
-- [參考資料](#參考資料)
-- [致謝](#致謝)
-- [作者](#作者)
-- [授權](#授權)
+## Table of contents
 
-## 你會學到什麼
+- [What you'll learn](#what-youll-learn)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Usage](#usage)
+- [How a lesson flows](#how-a-lesson-flows)
+- [Design decisions](#design-decisions)
+- [Files](#files)
+- [References](#references)
+- [Credits](#credits)
+- [Author](#author)
+- [License](#license)
 
-| 課 | 主題 | 用到的 pstack skill |
+## What you'll learn
+
+| Lesson | Topic | pstack skills used |
 | --- | --- | --- |
-| 0 | pstack 是什麼:寫目標與檢查,不寫步驟 | |
-| 1 | 設定模型與預算 | `setup-pstack` |
-| 2 | 第一個任務:用原型做決定 | `poteto-mode`(Prototype playbook) |
-| 3 | 先定形狀再寫程式 | `architect`、`interrogate` |
-| 4 | 做出第一個功能 | `poteto-mode`(Feature playbook) |
-| 5 | 驗證與開 PR | `create-verification-skill`、`poteto-mode` |
-| 6 | 讀懂已經寫好的程式 | `how`、`why`、`teach` |
-| 7 | 用一句話導正方向 | principle 的名稱 |
-| 8 | 讓它自己跑一段時間 | `show-me-your-work`(Autonomous run playbook) |
-| 9 | 把它變成你的 | `reflect`、`correct`、`automate-me` |
+| 0 | What pstack is: write a goal and a check, not steps | |
+| 1 | Models and budget | `setup-pstack` |
+| 2 | First task: decide with prototypes | `poteto-mode` (Prototype playbook) |
+| 3 | Shape before code | `architect`, `interrogate` |
+| 4 | Build the first feature | `poteto-mode` (Feature playbook) |
+| 5 | Verify and open a PR | `create-verification-skill`, `poteto-mode` |
+| 6 | Understand code that's already written | `how`, `why`, `teach` |
+| 7 | Steer with one line | principle names |
+| 8 | Let it run on its own | `show-me-your-work` (Autonomous run playbook) |
+| 9 | Make it yours | `reflect`, `correct`, `automate-me` |
 
-## 需要先有的東西
+## Requirements
 
-- [Claude Code](https://claude.com/claude-code)。
-- 一個 git repo。空的也可以,第 2 課會從決定技術架構開始。
-- pstack。在 Claude Code 裡輸入:
+- [Claude Code](https://claude.com/claude-code).
+- A git repo. An empty one works. Lesson 2 starts from choosing the tech stack.
+- pstack. In Claude Code, type:
 
   ```text
   /plugin marketplace add cursor/plugins
   /plugin install pstack@cursor-plugins
   ```
 
-  裝好後開一個新的 session。pstack 的指令會帶 `pstack:` 前綴,例如 `/pstack:poteto-mode`。
+  Then open a new session. pstack commands take a `pstack:` prefix, such as `/pstack:poteto-mode`.
 
-## 安裝
+## Install
 
-教學本身是一個資料夾,複製到 Claude Code 找得到 skill 的地方就好。
+The tutorial is one folder. Copy it to a place where Claude Code finds skills.
 
-只裝在一個專案(建議,進度也記在這個專案裡)。在你的專案根目錄執行:
+For one project (recommended, since progress is recorded in that project). Run this from your project root:
 
 ```bash
 git clone https://github.com/tingwei161803/pstack-tutorial.git /tmp/pstack-tutorial
 mkdir -p .claude/skills
-cp -R /tmp/pstack-tutorial/skills/pstack-tutorial .claude/skills/
+cp -R /tmp/pstack-tutorial/skills/en/pstack-tutorial .claude/skills/
 rm -rf /tmp/pstack-tutorial
 ```
 
-裝給自己所有的專案:
+For all your projects:
 
 ```bash
 git clone https://github.com/tingwei161803/pstack-tutorial.git /tmp/pstack-tutorial
 mkdir -p ~/.claude/skills
-cp -R /tmp/pstack-tutorial/skills/pstack-tutorial ~/.claude/skills/
+cp -R /tmp/pstack-tutorial/skills/en/pstack-tutorial ~/.claude/skills/
 rm -rf /tmp/pstack-tutorial
 ```
 
-裝好後開新的 session,輸入 `/` 應該看得到 `pstack-tutorial`。
+Open a new session afterward. Typing `/` should show `pstack-tutorial`.
 
-更新時重做一次上面的步驟,會覆蓋 `SKILL.md` 與 `lessons.md`。進度檔在你的專案裡,不受影響。
+For the Traditional Chinese version, replace `en` in the path with `zh-TW`. Both versions use the same skill name, so one location holds only one of them.
 
-## 使用
+To update, repeat the steps above. They overwrite `SKILL.md` and `lessons.md`. The progress file lives in your project and isn't touched.
 
-| 輸入 | 行為 |
+## Usage
+
+| Input | Behavior |
 | --- | --- |
-| `/pstack-tutorial` | 開始或接續。有進行中的課就先驗收,否則開始下一課 |
-| `/pstack-tutorial status` | 列出每一課的狀態與下一步 |
-| `/pstack-tutorial <課號>` | 跳到那一課 |
-| `/pstack-tutorial reset` | 確認後清空進度 |
+| `/pstack-tutorial` | Start or resume. Checks the lesson in progress, or starts the next one |
+| `/pstack-tutorial status` | Lists each lesson's status and the next step |
+| `/pstack-tutorial <number>` | Jumps to that lesson |
+| `/pstack-tutorial reset` | Clears progress after confirming |
 
-每一課的節奏都一樣:
+Every lesson has the same rhythm:
 
-1. 在「教學對話」輸入 `/pstack-tutorial`,讀它講的觀念,複製它給的 prompt。
-2. 開一個**新的對話**貼上 prompt,讓 pstack 去做。任務會開 subagent、花 token,所以由你決定什麼時候送出。
-3. 做完回到教學對話,再輸入一次 `/pstack-tutorial`。它會自己去看分支、commit、PR 來驗收,通過就進下一課。
+1. In the tutorial chat, type `/pstack-tutorial`. Read the ideas and copy the prompt it gives you.
+2. Open a **new chat** and paste the prompt so pstack does the work. A task spawns subagents and spends tokens, so you decide when to send it.
+3. When it's done, go back to the tutorial chat and type `/pstack-tutorial` again. It looks at branches, commits, and PRs itself, and moves to the next lesson if the check passes.
 
-進度記在專案的 `.claude/pstack-tutorial.md`,所以隔幾天回來、換一個 session 都接得上。
+Progress is recorded in your project at `.claude/pstack-tutorial.md`, so you can come back days later or in another session and pick up where you left off.
 
-## 教學流程
+## How a lesson flows
 
-一課的循環:
+The loop for one lesson:
 
 ```mermaid
 flowchart TD
-    A["輸入 /pstack-tutorial"] --> B{"進度檔裡<br/>有進行中的課?"}
-    B -- 沒有 --> C["開始下一課<br/>讀 lessons 與 pstack 的 guide"]
-    C --> D["講解:學什麼、觀念、<br/>可貼上的 prompt、觀察重點"]
-    D --> E["進度檔標成 進行中"]
-    E --> F["你在新的對話<br/>送出 prompt"]
-    F --> G["pstack 執行任務<br/>(subagent、驗證、開 PR)"]
+    A["Type /pstack-tutorial"] --> B{"A lesson in progress<br/>in the progress file?"}
+    B -- No --> C["Start the next lesson<br/>Read lessons and the pstack guide"]
+    C --> D["Explain: what it teaches, ideas,<br/>a prompt to paste, what to watch"]
+    D --> E["Mark the lesson in progress"]
+    E --> F["You send the prompt<br/>in a new chat"]
+    F --> G["pstack runs the task<br/>(subagents, verification, PR)"]
     G --> A
-    B -- 有 --> H["驗收:檢查 git、PR、<br/>檔案與對話紀錄"]
-    H --> I{"完成條件<br/>滿足?"}
-    I -- 是 --> J["標成 完成<br/>記一行心得"]
-    J --> K{"還有下一課?"}
-    K -- 有 --> C
-    K -- 沒有 --> L["列出用過與沒用過的 skill<br/>指向速查表"]
-    I -- 否 --> M["說明差在哪<br/>給下一步的 prompt"]
+    B -- Yes --> H["Check: git, PRs,<br/>files, and transcripts"]
+    H --> I{"Done condition<br/>met?"}
+    I -- Yes --> J["Mark it done<br/>Record a one-line takeaway"]
+    J --> K{"Another lesson?"}
+    K -- Yes --> C
+    K -- No --> L["List used and unused skills<br/>Point to the cheat sheet"]
+    I -- No --> M["Say what's missing<br/>Give the next prompt"]
     M --> F
 ```
 
-十課的路線:
+The path through the ten lessons:
 
 ```mermaid
 flowchart LR
-    subgraph S1["起步"]
-        L0["0 目標與檢查"] --> L1["1 模型與預算"]
+    subgraph S1["Get started"]
+        L0["0 Goal and check"] --> L1["1 Models and budget"]
     end
-    subgraph S2["做出東西"]
-        L2["2 用原型做決定"] --> L3["3 先定形狀"] --> L4["4 第一個功能"] --> L5["5 驗證與開 PR"]
+    subgraph S2["Build something"]
+        L2["2 Decide with prototypes"] --> L3["3 Shape before code"] --> L4["4 First feature"] --> L5["5 Verify and open a PR"]
     end
-    subgraph S3["掌握它"]
-        L6["6 讀懂程式"] --> L7["7 一句話導正"]
+    subgraph S3["Own it"]
+        L6["6 Understand the code"] --> L7["7 Steer with one line"]
     end
-    subgraph S4["放手與客製"]
-        L8["8 讓它自己跑"] --> L9["9 變成你的"]
+    subgraph S4["Let go and customize"]
+        L8["8 Let it run"] --> L9["9 Make it yours"]
     end
     L1 --> L2
     L5 --> L6
     L7 --> L8
-    L5 -. "有 verification skill<br/>才能放手" .-> L8
+    L5 -. "A verification skill<br/>comes before letting go" .-> L8
 ```
 
-## 設計上的幾個決定
+## Design decisions
 
-- **任務由你送出,不是教學代跑。** 自己打過一次才記得住,而且花多少 token 該由你決定。
-- **驗收看實際狀態,不問「做完了嗎」。** 它檢查分支、commit、PR 與檔案。少數幾課的完成條件是「你能用自己的話講出來」,那幾課會請你講一次。
-- **prompt 用你的專案改寫。** 課程表裡是帶空格的範本,開課時才依專案現況填。
-- **以 pstack 的檔案為準。** 每一課開始前會先讀 pstack 當下版本的 guide 與 skill。課程表與它們不一致時信它們,並告訴你課程表哪裡過時。
-- **不可逆的事留給你。** 合併、部署、刪資料都不在教學的工作範圍內。你專案的 `CLAUDE.md` 高於這份教學。
+- **You send the tasks. The tutorial doesn't run them for you.** Typing a prompt once is how it sticks, and how many tokens to spend is your call.
+- **It checks the real state and doesn't ask "are you done?".** It looks at branches, commits, PRs, and files. A few lessons are done when you can explain something in your own words, and those ask you to say it once.
+- **Prompts are rewritten for your project.** The lessons hold templates with blanks, filled from your project when a lesson starts.
+- **pstack's own files are the source of truth.** Before each lesson it reads the guide and skills from your installed pstack version. When the lessons disagree with them, it trusts them and tells you what's out of date.
+- **Irreversible actions stay with you.** Merging, deploying, and deleting data are outside the tutorial's job. Your project's `CLAUDE.md` outranks this tutorial.
 
-## 檔案
+## Files
 
 ```text
-skills/pstack-tutorial/
-├── SKILL.md     教練的行為:怎麼開課、怎麼驗收、進度檔格式
-└── lessons.md   十課的內容:要讀什麼、觀念、prompt 範本、完成條件
+skills/
+├── en/pstack-tutorial/      English
+│   ├── SKILL.md             How the coach behaves: starting a lesson, checking it, the progress file format
+│   └── lessons.md           The ten lessons: what to read, ideas, prompt templates, done conditions
+└── zh-TW/pstack-tutorial/   Traditional Chinese, same files and content
+    ├── SKILL.md
+    └── lessons.md
 ```
 
-想改課程內容就改 `lessons.md`。想改教法(例如語言、每課的輸出格式)就改 `SKILL.md`。
+To change lesson content, edit `lessons.md`. To change how it teaches, such as the output format of a lesson, edit `SKILL.md`. Change both language versions together.
 
-## 參考資料
+## References
 
-- [pstack 漫畫教室](https://notes-hub.peteraim.com/pstack):用六話漫畫介紹 pstack 的入口、playbook、skill、principle,以及為什麼這樣設計。想先有整體印象再開始上課,可以先讀這個。
-- [pstack 原始碼與官方 guide](https://github.com/cursor/plugins/tree/main/pstack):每一課要讀的 guide 頁面與 skill 檔都在這裡,安裝後本機也有一份。
+- [pstack comic classroom](https://notes-hub.peteraim.com/pstack) (Traditional Chinese): a six-chapter comic that introduces pstack's entry point, playbooks, skills, and principles, and why it's designed this way. Read it first if you want the big picture before the lessons.
+- [pstack source and official guide](https://github.com/cursor/plugins/tree/main/pstack): every guide page and skill file a lesson asks you to read is here. After you install pstack, you also have a local copy.
 
-## 致謝
+## Credits
 
-pstack 由 [poteto](https://x.com/poteto) 製作,以 MIT 授權釋出在 [cursor/plugins](https://github.com/cursor/plugins)。這份教學的觀念整理自 pstack 的 guide,不包含 pstack 的程式或文件本身。
+pstack is made by [poteto](https://x.com/poteto) and released under the MIT license at [cursor/plugins](https://github.com/cursor/plugins). The ideas in this tutorial are drawn from the pstack guide. It doesn't include pstack's code or docs.
 
-## 作者
+## Author
 
 [Peter Chang](https://www.peteraim.com/)
 
-## 授權
+## License
 
-[MIT](LICENSE)。可以自由使用、修改、散布,保留授權聲明即可。
+[MIT](LICENSE). You're free to use, modify, and distribute it, as long as you keep the license notice.
