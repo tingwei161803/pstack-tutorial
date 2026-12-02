@@ -98,44 +98,72 @@ rm -rf /tmp/pstack-tutorial
 一課的循環:
 
 ```mermaid
-flowchart TD
-    A["輸入 /pstack-tutorial"] --> B{"進度檔裡<br/>有進行中的課?"}
-    B -- 沒有 --> C["開始下一課<br/>讀 lessons 與 pstack 的 guide"]
-    C --> D["講解:學什麼、觀念、<br/>可貼上的 prompt、觀察重點"]
-    D --> E["進度檔標成 進行中"]
-    E --> F["你在新的對話<br/>送出 prompt"]
-    F --> G["pstack 執行任務<br/>(subagent、驗證、開 PR)"]
+flowchart LR
+    A["輸入 /pstack-tutorial"] --> B{"有進行中<br/>的課?"}
+    B -- 沒有 --> C["開始下一課"]
+    C --> D["講解觀念,<br/>給可貼上的 prompt"]
+    D --> F["你在新的對話<br/>送出 prompt"]
+    F --> G["pstack<br/>執行任務"]
     G --> A
     B -- 有 --> H["驗收:檢查 git、PR、<br/>檔案與對話紀錄"]
     H --> I{"完成條件<br/>滿足?"}
-    I -- 是 --> J["標成 完成<br/>記一行心得"]
-    J --> K{"還有下一課?"}
+    I -- 是 --> J["標成完成,<br/>記一行心得"]
+    J --> K{"還有<br/>下一課?"}
     K -- 有 --> C
-    K -- 沒有 --> L["列出用過與沒用過的 skill<br/>指向速查表"]
-    I -- 否 --> M["說明差在哪<br/>給下一步的 prompt"]
+    K -- 沒有 --> L["列出用過與<br/>沒用過的 skill"]
+    I -- 否 --> M["說明差在哪,<br/>給下一步的 prompt"]
     M --> F
+
+    classDef you fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    classDef coach fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+    classDef pstack fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
+    classDef ask fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    classDef good fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+    class A,F you
+    class C,D,H coach
+    class G pstack
+    class B,I,K ask
+    class J,L good
+    class M bad
 ```
+
+藍色是你做的事,紫色是教學做的事,橘色是 pstack,黃色是判斷。
 
 十課的路線:
 
 ```mermaid
 flowchart LR
     subgraph S1["起步"]
+        direction TB
         L0["0 目標與檢查"] --> L1["1 模型與預算"]
     end
     subgraph S2["做出東西"]
+        direction TB
         L2["2 用原型做決定"] --> L3["3 先定形狀"] --> L4["4 第一個功能"] --> L5["5 驗證與開 PR"]
     end
     subgraph S3["掌握它"]
+        direction TB
         L6["6 讀懂程式"] --> L7["7 一句話導正"]
     end
     subgraph S4["放手與客製"]
-        L8["8 讓它自己跑"] --> L9["9 變成你的"]
+        direction TB
+        L8["8 讓它自己跑<br/>(要先完成第 5 課)"] --> L9["9 變成你的"]
     end
-    L1 --> L2
-    L5 --> L6
-    L7 --> L8
-    L5 -. "有 verification skill<br/>才能放手" .-> L8
+    S1 --> S2 --> S3 --> S4
+
+    classDef c1 fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    classDef c2 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef c3 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+    classDef c4 fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
+    class L0,L1 c1
+    class L2,L3,L4,L5 c2
+    class L6,L7 c3
+    class L8,L9 c4
+    style S1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style S2 fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    style S3 fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
+    style S4 fill:#fff7ed,stroke:#ea580c,color:#7c2d12
 ```
 
 ## 設計上的幾個決定
