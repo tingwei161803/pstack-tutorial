@@ -15,6 +15,7 @@
 - [檔案](#檔案)
 - [參考資料](#參考資料)
 - [致謝](#致謝)
+- [作者](#作者)
 - [授權](#授權)
 
 ## 你會學到什麼
@@ -160,6 +161,10 @@ skills/pstack-tutorial/
 
 pstack 由 [poteto](https://x.com/poteto) 製作,以 MIT 授權釋出在 [cursor/plugins](https://github.com/cursor/plugins)。這份教學的觀念整理自 pstack 的 guide,不包含 pstack 的程式或文件本身。
 
+## 作者
+
+[Peter Chang](https://www.peteraim.com/)
+
 ## 授權
 
-[MIT](LICENSE)。
+[MIT](LICENSE)。可以自由使用、修改、散布,保留授權聲明即可。
