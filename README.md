@@ -2,7 +2,20 @@
 
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的繁體中文引導式教學,做成一個 Claude Code 的 skill。
 
-它不講投影片。它拿你自己的專案當練習題,一次帶一課:講觀念、給一段可以直接貼上的 prompt、你自己送出任務、回來之後它去看 git 與專案的實際狀態幫你驗收,並把進度記在專案裡。
+拿你自己的專案當練習題,一次帶一課:講觀念、給一段可以直接貼上的 prompt、你自己送出任務、回來之後它去看 git 與專案的實際狀態幫你驗收,並把進度記在專案裡。
+
+## 目錄
+
+- [你會學到什麼](#你會學到什麼)
+- [需要先有的東西](#需要先有的東西)
+- [安裝](#安裝)
+- [使用](#使用)
+- [教學流程](#教學流程)
+- [設計上的幾個決定](#設計上的幾個決定)
+- [檔案](#檔案)
+- [參考資料](#參考資料)
+- [致謝](#致謝)
+- [授權](#授權)
 
 ## 你會學到什麼
 
@@ -138,6 +151,15 @@ skills/pstack-tutorial/
 
 想改課程內容就改 `lessons.md`。想改教法(例如語言、每課的輸出格式)就改 `SKILL.md`。
 
+## 參考資料
+
+- [pstack 漫畫教室](https://notes-hub.peteraim.com/pstack):用六話漫畫介紹 pstack 的入口、playbook、skill、principle,以及為什麼這樣設計。想先有整體印象再開始上課,可以先讀這個。
+- [pstack 原始碼與官方 guide](https://github.com/cursor/plugins/tree/main/pstack):每一課要讀的 guide 頁面與 skill 檔都在這裡,安裝後本機也有一份。
+
 ## 致謝
 
 pstack 由 [poteto](https://x.com/poteto) 製作,以 MIT 授權釋出在 [cursor/plugins](https://github.com/cursor/plugins)。這份教學的觀念整理自 pstack 的 guide,不包含 pstack 的程式或文件本身。
+
+## 授權
+
+[MIT](LICENSE)。
