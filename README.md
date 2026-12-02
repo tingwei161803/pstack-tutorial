@@ -98,44 +98,72 @@ Progress is recorded in your project at `.claude/pstack-tutorial.md`, so you can
 The loop for one lesson:
 
 ```mermaid
-flowchart TD
-    A["Type /pstack-tutorial"] --> B{"A lesson in progress<br/>in the progress file?"}
-    B -- No --> C["Start the next lesson<br/>Read lessons and the pstack guide"]
-    C --> D["Explain: what it teaches, ideas,<br/>a prompt to paste, what to watch"]
-    D --> E["Mark the lesson in progress"]
-    E --> F["You send the prompt<br/>in a new chat"]
-    F --> G["pstack runs the task<br/>(subagents, verification, PR)"]
+flowchart LR
+    A["Type /pstack-tutorial"] --> B{"Lesson in<br/>progress?"}
+    B -- No --> C["Start the<br/>next lesson"]
+    C --> D["Explain ideas,<br/>give a prompt"]
+    D --> F["You send the prompt<br/>in a new chat"]
+    F --> G["pstack runs<br/>the task"]
     G --> A
-    B -- Yes --> H["Check: git, PRs,<br/>files, and transcripts"]
+    B -- Yes --> H["Check git, PRs,<br/>files, transcripts"]
     H --> I{"Done condition<br/>met?"}
-    I -- Yes --> J["Mark it done<br/>Record a one-line takeaway"]
-    J --> K{"Another lesson?"}
+    I -- Yes --> J["Mark done,<br/>note a takeaway"]
+    J --> K{"Another<br/>lesson?"}
     K -- Yes --> C
-    K -- No --> L["List used and unused skills<br/>Point to the cheat sheet"]
-    I -- No --> M["Say what's missing<br/>Give the next prompt"]
+    K -- No --> L["List used and<br/>unused skills"]
+    I -- No --> M["Say what's missing,<br/>give the next prompt"]
     M --> F
+
+    classDef you fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    classDef coach fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+    classDef pstack fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
+    classDef ask fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    classDef good fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+    class A,F you
+    class C,D,H coach
+    class G pstack
+    class B,I,K ask
+    class J,L good
+    class M bad
 ```
+
+Blue is what you do, purple is the tutorial, orange is pstack, and yellow is a decision.
 
 The path through the ten lessons:
 
 ```mermaid
 flowchart LR
     subgraph S1["Get started"]
+        direction TB
         L0["0 Goal and check"] --> L1["1 Models and budget"]
     end
     subgraph S2["Build something"]
+        direction TB
         L2["2 Decide with prototypes"] --> L3["3 Shape before code"] --> L4["4 First feature"] --> L5["5 Verify and open a PR"]
     end
     subgraph S3["Own it"]
+        direction TB
         L6["6 Understand the code"] --> L7["7 Steer with one line"]
     end
     subgraph S4["Let go and customize"]
-        L8["8 Let it run"] --> L9["9 Make it yours"]
+        direction TB
+        L8["8 Let it run<br/>(needs lesson 5)"] --> L9["9 Make it yours"]
     end
-    L1 --> L2
-    L5 --> L6
-    L7 --> L8
-    L5 -. "A verification skill<br/>comes before letting go" .-> L8
+    S1 --> S2 --> S3 --> S4
+
+    classDef c1 fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    classDef c2 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef c3 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+    classDef c4 fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
+    class L0,L1 c1
+    class L2,L3,L4,L5 c2
+    class L6,L7 c3
+    class L8,L9 c4
+    style S1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style S2 fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    style S3 fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
+    style S4 fill:#fff7ed,stroke:#ea580c,color:#7c2d12
 ```
 
 ## Design decisions
